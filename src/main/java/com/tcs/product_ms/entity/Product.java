@@ -20,6 +20,7 @@ public class Product {
     Integer id;
     double productCode;
     String productCat;
+    int productquantity;
     String productDesc;
     double productAmount;
 

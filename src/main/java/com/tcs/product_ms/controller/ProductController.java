@@ -71,4 +71,18 @@ public class ProductController {
         }
     }
 
+    @PutMapping("quantity/{id}/{quantity}")
+    public ResponseEntity<Product> updateQualtity(@PathVariable int id, @PathVariable("quantity") int productQuantity){
+
+        Product product = productService.findProductById(id);
+        product.setProductquantity(product.getProductquantity()-productQuantity);
+        productService.save(product);
+        if(product != null){
+            return new ResponseEntity<>(product,HttpStatus.OK);
+        }
+        else{
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
+
 }
